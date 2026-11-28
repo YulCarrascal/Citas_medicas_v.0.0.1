@@ -19,7 +19,7 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
-const ES_TIDB = process.env.DB_SSL === 'true' || process.env.DB_TIDB === 'true';
+const ES_TIDB = process.env.DB_TIDB === 'true' || (process.env.DB_HOST || '').includes('tidbcloud');
 const RUTA_SCHEMA = path.join(
   __dirname,
   '..',
