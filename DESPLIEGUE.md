@@ -34,6 +34,8 @@ Esta guía publica la app **Citas Médicas** para que funcione desde cualquier d
 
 > TiDB Cloud Starter solo acepta conexiones TLS. El código ya está preparado para ello (`DB_SSL=true`).
 
+> **Problemas conocidos resueltos:** El esquema original de MySQL usa `CREATE DATABASE`, `GENERATED ALWAYS AS ... STORED` y `CHECK constraints`, que no son soportados en TiDB Cloud Starter. Se creó `recursos/schema-tidb.sql` adaptado y el script `inicializarBaseDatos.js` lo detecta automáticamente cuando `DB_SSL=true`.
+
 ---
 
 ## Paso 2 — Crear el archivo de entorno para cargar la base desde tu PC
