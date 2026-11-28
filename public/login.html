@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesion | MediCitas</title>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor" style="max-width: 460px">
+        <div class="tarjeta">
+          <h2>Iniciar sesion</h2>
+          <p class="texto-suave">Acceda con su correo y contrasena.</p>
+
+          <div id="mensaje" class="mensaje oculto"></div>
+
+          <form id="form-login" class="formulario">
+            <div class="campo">
+              <label for="email">Correo electronico</label>
+              <input id="email" type="email" required autocomplete="username" />
+            </div>
+            <div class="campo">
+              <label for="password">Contrasena</label>
+              <input
+                id="password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+              />
+            </div>
+            <button type="submit" class="boton boton-primario">Ingresar</button>
+          </form>
+
+          <p class="texto-suave" style="margin-top: 1rem">
+            No tiene cuenta? <a href="registro.html">Registrese como paciente</a>
+          </p>
+
+          <div class="aviso-demo">
+            <strong>Cuentas de prueba</strong> (contrasena <code>clave123</code>):<br />
+            Paciente: <code>ana.perez@correo.com</code><br />
+            Medico: <code>carlos.gomez@correo.com</code><br />
+            Administrador: <code>laura.admin@correo.com</code>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">Sistema de Citas Medicas · Version web MVP</div>
+    </footer>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/login.js"></script>
+  </body>
+</html>

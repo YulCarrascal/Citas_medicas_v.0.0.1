@@ -1,0 +1,38 @@
+{
+  "name": "citas-medicas-web",
+  "version": "1.0.0",
+  "description": "Modulo web del sistema de citas medicas - API JSON con Node.js y Express (Evidencia GA7-220501096-AA3-EV01)",
+  "main": "src/servidor.js",
+  "type": "commonjs",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "dev": "node scripts/compilarEstilos.js && node --watch src/servidor.js",
+    "db:init": "node scripts/inicializarBaseDatos.js",
+    "build:styles": "node scripts/compilarEstilos.js"
+  },
+  "keywords": [
+    "citas",
+    "medicas",
+    "express",
+    "api",
+    "jdbc-alternative",
+    "mysql"
+  ],
+  "author": "Yulevinso Carrascal",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@stylexjs/babel-plugin": "^0.19.2",
+    "@stylexjs/stylex": "^0.19.2",
+    "esbuild": "^0.28.2"
+  }
+}

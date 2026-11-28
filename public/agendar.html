@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendar cita | MediCitas</title>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor" style="max-width: 760px">
+        <div class="seccion-titulo">
+          <div>
+            <h2>Agendar una cita</h2>
+            <p class="texto-suave">
+              Elija el medico, la fecha y una franja disponible. Cada cita dura 30 minutos.
+            </p>
+          </div>
+        </div>
+
+        <div id="mensaje" class="mensaje oculto"></div>
+
+        <div class="tarjeta">
+          <form id="form-cita" class="formulario">
+            <div class="campo">
+              <label for="medico">Medico</label>
+              <select id="medico" required>
+                <option value="">Seleccione un medico</option>
+              </select>
+            </div>
+
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input id="fecha" type="date" required />
+              </div>
+              <div class="campo">
+                <label for="boton-disponibilidad">&nbsp;</label>
+                <button
+                  type="button"
+                  id="boton-disponibilidad"
+                  class="boton boton-secundario"
+                >
+                  Ver disponibilidad
+                </button>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label>Franjas disponibles</label>
+              <div id="franjas" class="franjas">
+                <p class="texto-suave" style="margin: 0">
+                  Seleccione un medico y una fecha para consultar la disponibilidad.
+                </p>
+              </div>
+              <input type="hidden" id="hora-seleccionada" />
+            </div>
+
+            <div class="campo">
+              <label for="motivo">Motivo de la consulta</label>
+              <textarea
+                id="motivo"
+                required
+                minlength="5"
+                maxlength="255"
+                placeholder="Describa brevemente el motivo de la cita"
+              ></textarea>
+            </div>
+
+            <div class="acciones-formulario">
+              <button type="submit" class="boton boton-primario" id="boton-confirmar">
+                Confirmar cita
+              </button>
+              <a class="boton boton-secundario" href="mis-citas.html">Ver mis citas</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="aviso-demo" style="margin-top: 1rem">
+          Recuerde: puede cancelar o reprogramar con al menos <strong>2 horas</strong> de
+          anticipacion. El sistema valida la disponibilidad nuevamente al confirmar.
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">Sistema de Citas Medicas · Version web MVP</div>
+    </footer>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/agendar.js"></script>
+  </body>
+</html>

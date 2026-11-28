@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administracion | MediCitas</title>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor">
+        <div class="seccion-titulo">
+          <div>
+            <h2>Panel de administracion</h2>
+            <p class="texto-suave">
+              Gestione medicos, especialidades, horarios y consulte los reportes.
+            </p>
+          </div>
+        </div>
+
+        <div id="mensaje" class="mensaje oculto"></div>
+
+        <section class="seccion">
+          <h3>Resumen general</h3>
+          <div id="resumen" class="rejilla">
+            <p class="texto-suave">Cargando resumen...</p>
+          </div>
+        </section>
+
+        <section class="seccion dos-columnas">
+          <div class="tarjeta">
+            <h3>Medicos registrados</h3>
+            <div id="tabla-medicos" class="tabla-contenedor">
+              <p class="texto-suave" style="padding: 1rem">Cargando medicos...</p>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Nuevo medico</h3>
+            <form id="form-medico" class="formulario">
+              <div class="campo">
+                <label for="medico-nombre">Nombre completo</label>
+                <input id="medico-nombre" type="text" required minlength="3" />
+              </div>
+              <div class="campo">
+                <label for="medico-email">Correo electronico</label>
+                <input id="medico-email" type="email" required />
+              </div>
+              <div class="campo">
+                <label for="medico-password">Contrasena inicial</label>
+                <input id="medico-password" type="password" required minlength="6" />
+              </div>
+              <div class="campo">
+                <label for="medico-especialidad">Especialidad</label>
+                <select id="medico-especialidad" required>
+                  <option value="">Seleccione</option>
+                </select>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label for="medico-registro">Registro profesional</label>
+                  <input id="medico-registro" type="text" />
+                </div>
+                <div class="campo">
+                  <label for="medico-telefono">Telefono</label>
+                  <input id="medico-telefono" type="tel" />
+                </div>
+              </div>
+              <button type="submit" class="boton boton-primario">Crear medico</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="seccion dos-columnas">
+          <div class="tarjeta">
+            <h3>Especialidades</h3>
+            <div id="tabla-especialidades" class="tabla-contenedor">
+              <p class="texto-suave" style="padding: 1rem">Cargando especialidades...</p>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Nueva especialidad</h3>
+            <form id="form-especialidad" class="formulario">
+              <div class="campo">
+                <label for="especialidad-nombre">Nombre</label>
+                <input id="especialidad-nombre" type="text" required minlength="3" />
+              </div>
+              <div class="campo">
+                <label for="especialidad-descripcion">Descripcion</label>
+                <input id="especialidad-descripcion" type="text" maxlength="255" />
+              </div>
+              <button type="submit" class="boton boton-primario">Crear especialidad</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="seccion dos-columnas">
+          <div class="tarjeta">
+            <h3>Horarios por medico</h3>
+            <div class="campo">
+              <label for="medico-horario">Medico</label>
+              <select id="medico-horario">
+                <option value="">Seleccione un medico</option>
+              </select>
+            </div>
+            <div id="tabla-horarios" class="tabla-contenedor" style="margin-top: 0.8rem">
+              <p class="texto-suave" style="padding: 1rem">Seleccione un medico.</p>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Agregar bloque de horario</h3>
+            <form id="form-horario-admin" class="formulario">
+              <div class="campo">
+                <label for="admin-dia">Dia de la semana</label>
+                <select id="admin-dia" required>
+                  <option value="">Seleccione</option>
+                  <option value="0">Domingo</option>
+                  <option value="1">Lunes</option>
+                  <option value="2">Martes</option>
+                  <option value="3">Miercoles</option>
+                  <option value="4">Jueves</option>
+                  <option value="5">Viernes</option>
+                  <option value="6">Sabado</option>
+                </select>
+              </div>
+              <div class="fila-campos">
+                <div class="campo">
+                  <label for="admin-hora-inicio">Hora inicio</label>
+                  <input id="admin-hora-inicio" type="time" required />
+                </div>
+                <div class="campo">
+                  <label for="admin-hora-fin">Hora fin</label>
+                  <input id="admin-hora-fin" type="time" required />
+                </div>
+              </div>
+              <button type="submit" class="boton boton-primario">Agregar bloque</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="seccion">
+          <h3>Reporte de citas por mes</h3>
+          <div class="tarjeta">
+            <form id="form-reporte" class="fila-campos">
+              <div class="campo">
+                <label for="reporte-anio">Anio</label>
+                <input id="reporte-anio" type="number" min="2020" max="2100" required />
+              </div>
+              <div class="campo">
+                <label for="reporte-mes">Mes</label>
+                <input id="reporte-mes" type="number" min="1" max="12" required />
+              </div>
+              <div class="campo">
+                <label for="boton-reporte">&nbsp;</label>
+                <button type="submit" id="boton-reporte" class="boton boton-primario">
+                  Consultar
+                </button>
+              </div>
+            </form>
+            <div id="resultado-reporte" style="margin-top: 0.8rem"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">Sistema de Citas Medicas · Version web MVP</div>
+    </footer>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>

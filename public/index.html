@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediCitas | Sistema de Citas Medicas</title>
+    <meta
+      name="description"
+      content="Agenda, cancela o reprograma tus citas medicas en linea."
+    />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor">
+        <section class="hero">
+          <h1>Tu salud, agendada en segundos</h1>
+          <p>
+            Consulta especialidades, revisa la disponibilidad de nuestros medicos y
+            reserva tu cita en linea. Cancela o reprograma con al menos dos horas de
+            anticipacion.
+          </p>
+          <div class="hero-acciones">
+            <a class="boton boton-hero" href="#medicos">Buscar medico</a>
+            <a class="boton boton-hero" href="registro.html">Crear cuenta</a>
+          </div>
+        </section>
+
+        <section class="seccion" id="medicos">
+          <div class="seccion-titulo">
+            <div>
+              <h2>Encuentra tu medico</h2>
+              <p class="texto-suave">
+                Selecciona una especialidad para ver los medicos disponibles.
+              </p>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <form id="form-busqueda" class="fila-campos">
+              <div class="campo">
+                <label for="especialidad">Especialidad</label>
+                <select id="especialidad">
+                  <option value="">Todas las especialidades</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="boton-buscar">&nbsp;</label>
+                <button type="submit" id="boton-buscar" class="boton boton-primario">
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="mensaje" class="mensaje oculto"></div>
+          <div id="lista-medicos" class="rejilla" style="margin-top: 1rem"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        Sistema de Citas Medicas · Version web MVP · Datos de prueba ficticios
+      </div>
+    </footer>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/inicio.js"></script>
+  </body>
+</html>

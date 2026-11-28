@@ -1,0 +1,24 @@
+Evidencia: GA7-220501096-AA3-EV01
+Aprendiz: Yulevinso Carrascal
+
+Enlace del repositorio remoto (GitHub / GitLab / Bitbucket):
+>> PENDIENTE: reemplazar esta linea con la URL real de tu repositorio <<
+
+--------------------------------------------------------------------
+Instrucciones para publicar el repositorio y completar este archivo:
+
+1. Crea un repositorio vacio en GitHub (o la plataforma que uses),
+   por ejemplo: citas-medicas-web
+
+2. Desde la carpeta "proyecto/" de esta entrega, ejecuta:
+
+   git branch -M main
+   git remote add origin https://github.com/TU_USUARIO/citas-medicas-web.git
+   git push -u origin main
+
+3. Copia la URL del repositorio (la misma que usaste en "remote add")
+   y reemplaza la linea marcada como PENDIENTE en este archivo.
+
+4. Vuelve a comprimir la carpeta Yulevinso_Carrascal_AA3_EV01 con este
+   archivo ya actualizado antes de subir la evidencia.
+--------------------------------------------------------------------

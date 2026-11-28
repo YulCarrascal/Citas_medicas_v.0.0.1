@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de paciente | MediCitas</title>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor" style="max-width: 520px">
+        <div class="tarjeta">
+          <h2>Crear cuenta de paciente</h2>
+          <p class="texto-suave">
+            Complete sus datos para agendar y gestionar sus citas medicas.
+          </p>
+
+          <div id="mensaje" class="mensaje oculto"></div>
+
+          <form id="form-registro" class="formulario">
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" type="text" required minlength="3" />
+            </div>
+            <div class="campo">
+              <label for="email">Correo electronico</label>
+              <input id="email" type="email" required autocomplete="username" />
+            </div>
+            <div class="campo">
+              <label for="telefono">Telefono (opcional)</label>
+              <input id="telefono" type="tel" />
+            </div>
+            <div class="campo">
+              <label for="password">Contrasena</label>
+              <input
+                id="password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+            <div class="campo">
+              <label for="confirmar">Confirmar contrasena</label>
+              <input
+                id="confirmar"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+            <button type="submit" class="boton boton-primario">Registrarme</button>
+          </form>
+
+          <p class="texto-suave" style="margin-top: 1rem">
+            Ya tiene cuenta? <a href="login.html">Inicie sesion</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">Sistema de Citas Medicas · Version web MVP</div>
+    </footer>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/registro.js"></script>
+  </body>
+</html>

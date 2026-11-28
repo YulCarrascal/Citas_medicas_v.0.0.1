@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis citas | MediCitas</title>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/stylex.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">
+          <img class="marca-logo" src="assets/img/logo.svg" width="34" height="34" alt="MediCitas" />
+          MediCitas
+        </a>
+        <nav class="nav" id="nav-enlaces"></nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="contenedor">
+        <div class="seccion-titulo">
+          <div>
+            <h2>Mis citas</h2>
+            <p class="texto-suave">
+              Consulte su historial, cancele o reprograme con al menos 2 horas de
+              anticipacion.
+            </p>
+          </div>
+          <a class="boton boton-primario" href="agendar.html">Agendar nueva cita</a>
+        </div>
+
+        <div id="mensaje" class="mensaje oculto"></div>
+
+        <div id="contenido-citas">
+          <p class="texto-suave">Cargando citas...</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">Sistema de Citas Medicas · Version web MVP</div>
+    </footer>
+
+    <!-- Modal de reprogramacion -->
+    <div id="modal-reprogramar" class="modal-fondo oculto">
+      <div class="modal">
+        <h3>Reprogramar cita</h3>
+        <p class="texto-suave" id="modal-detalle"></p>
+
+        <div id="mensaje-modal" class="mensaje oculto"></div>
+
+        <form id="form-reprogramar" class="formulario">
+          <div class="campo">
+            <label for="nueva-fecha">Nueva fecha</label>
+            <input id="nueva-fecha" type="date" required />
+          </div>
+          <div class="campo">
+            <label for="boton-ver-franjas">&nbsp;</label>
+            <button type="button" id="boton-ver-franjas" class="boton boton-secundario">
+              Ver disponibilidad
+            </button>
+          </div>
+          <div class="campo">
+            <label>Franjas disponibles</label>
+            <div id="franjas-modal" class="franjas">
+              <p class="texto-suave" style="margin: 0">
+                Consulte la disponibilidad para la nueva fecha.
+              </p>
+            </div>
+            <input type="hidden" id="hora-modal" />
+          </div>
+          <div class="acciones-formulario">
+            <button type="submit" class="boton boton-primario">Guardar cambio</button>
+            <button type="button" id="boton-cerrar-modal" class="boton boton-secundario">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/stylex.js"></script>
+    <script src="assets/js/aplicar-estilos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/mis-citas.js"></script>
+  </body>
+</html>
