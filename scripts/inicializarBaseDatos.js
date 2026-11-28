@@ -84,6 +84,7 @@ async function inicializar() {
     user: process.env.DB_USUARIO || 'root',
     password: process.env.DB_PASSWORD || '',
     multipleStatements: true,
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
   });
 
   try {

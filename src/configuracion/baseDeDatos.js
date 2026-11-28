@@ -21,8 +21,11 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NOMBRE || 'citas_medicas',
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: Number(process.env.DB_CONEXIONES || 5),
   queueLimit: 0,
+  ssl: process.env.DB_SSL === 'true'
+    ? { rejectUnauthorized: false }
+    : undefined,
   // Las fechas se devuelven como texto ('YYYY-MM-DD HH:mm:ss') para
   // evitar desfases de zona horaria entre MySQL y el navegador.
   dateStrings: true,

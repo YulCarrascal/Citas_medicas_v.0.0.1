@@ -2,7 +2,7 @@ Evidencia: GA7-220501096-AA3-EV01
 Aprendiz: Yulevinso Carrascal
 
 Enlace del repositorio remoto (GitHub / GitLab / Bitbucket):
->> PENDIENTE: reemplazar esta linea con la URL real de tu repositorio <<
+https://github.com/YulCarrascal/Citas_medicas_v.0.0.1.git
 
 --------------------------------------------------------------------
 Instrucciones para publicar el repositorio y completar este archivo:

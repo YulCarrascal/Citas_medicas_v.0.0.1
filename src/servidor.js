@@ -7,7 +7,7 @@ require('dotenv').config();
 const app = require('./app');
 const { verificarConexion } = require('./configuracion/baseDeDatos');
 
-const PUERTO = process.env.PUERTO || 3000;
+const PUERTO = process.env.PORT || process.env.PUERTO || 3000;
 
 async function iniciarServidor() {
   try {

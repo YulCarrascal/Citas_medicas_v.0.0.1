@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: citas-medicas-web
+    env: node
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USUARIO
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NOMBRE
+        value: citas_medicas
+      - key: DB_SSL
+        value: "true"
+      - key: DB_CONEXIONES
+        value: "5"
+      - key: JWT_SECRETO
+        generateValue: true
+      - key: JWT_EXPIRACION
+        value: 15m
