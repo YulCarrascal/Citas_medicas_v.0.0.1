@@ -29,12 +29,24 @@ Esta guía publica la app **Citas Médicas** para que funcione desde cualquier d
    - Puerto: `4000`
    - Usuario: `<prefijo>.root`
    - Contraseña: la que generaste
-   - Base: `citas_medicas`
-5. En **Settings → Networking → Public Endpoint → IP Access List**, agrega `0.0.0.0/0`. Es necesario porque Render usa IPs de salida dinámicas.
+   - Base: `test` (TiDB ya trae esta base creada)
+
+5. En **Settings → Networking → Public Endpoint → IP Access List**, agrega una regla:
+   - **Start IP address:** `0.0.0.0`
+   - **End IP address:** `255.255.255.255`
+   - **Nombre:** `Allow_all_public_connections`
+   Esto permite que Render (IPs dinámicas) y tu PC se conecten a TiDB.
+
+> ⚠️ TiDB Cloud no acepta `0.0.0.0/0` como rango. Debes usar `0.0.0.0 - 255.255.255.255`.
 
 > TiDB Cloud Starter solo acepta conexiones TLS. El código ya está preparado para ello (`DB_SSL=true`).
 
-> **Problemas conocidos resueltos:** El esquema original de MySQL usa `CREATE DATABASE`, `GENERATED ALWAYS AS ... STORED` y `CHECK constraints`, que no son soportados en TiDB Cloud Starter. Se creó `recursos/schema-tidb.sql` adaptado y el script `inicializarBaseDatos.js` lo detecta automáticamente cuando `DB_SSL=true`.
+> **Problemas conocidos resueltos (compatibilidad con TiDB Cloud Starter):**
+> - **`CREATE DATABASE`**: TiDB Starter no permite crear bases de datos. Se usa la base `test` existente (`DB_NOMBRE=test`).
+> - **`GENERATED ALWAYS AS ... STORED`**: TiDB no soporta columnas generadas STORED en el plan gratuito. Se removió la columna `clave_unica` de `recursos/schema-tidb.sql`.
+> - **`CHECK constraints`**: Pueden fallar en TiDB Starter. Se removieron del esquema adaptado.
+> - **`ENGINE=InnoDB`**: Innecesario en TiDB, se eliminó.
+> - El script `inicializarBaseDatos.js` detecta TiDB automáticamente cuando `DB_SSL=true` y usa `recursos/schema-tidb.sql`.
 
 ---
 
@@ -47,7 +59,7 @@ DB_HOST=gateway01.us-west-2.prod.aws.tidbcloud.com
 DB_PORT=4000
 DB_USUARIO=<prefijo>.root
 DB_PASSWORD=TU_CONTRASENA_DE_TIDB
-DB_NOMBRE=citas_medicas
+DB_NOMBRE=test
 DB_SSL=true
 DB_CONEXIONES=5
 JWT_SECRETO=un_secreto_largo_y_aleatorio_de_64_caracteres_o_mas
@@ -109,7 +121,7 @@ git push origin main
 | `DB_PORT` | `4000` |
 | `DB_USUARIO` | `<prefijo>.root` |
 | `DB_PASSWORD` | contraseña de TiDB |
-| `DB_NOMBRE` | `citas_medicas` |
+| `DB_NOMBRE` | `test` |
 | `DB_SSL` | `true` |
 | `DB_CONEXIONES` | `5` |
 | `JWT_SECRETO` | cadena aleatoria larga (64+ caracteres) |
@@ -146,8 +158,8 @@ Para mantenerlo activo, crea un cron gratuito en [cron-job.org](https://cron-job
 
 - **Render Free:** duerme tras 15 min sin tráfico; 750 horas/mes (alcanzan para un mes con el ping cada 10 min).
 - **TiDB Free:** 5 GiB y 50 millones de Request Units por mes. Si se agota, la instancia se limita hasta el mes siguiente.
-- **Firewall de TiDB:** `0.0.0.0/0` está abierto porque Render usa IPs dinámicas. Es aceptable para una demo con TLS y contraseña fuerte, no para producción real.
-- Si `CREATE DATABASE` fallara por permisos en TiDB, cambia `DB_NOMBRE` a `test` y quita el bloque `CREATE DATABASE` del esquema.
+- **Firewall de TiDB:** regla `Allow_all_public_connections` (`0.0.0.0 - 255.255.255.255`) porque Render usa IPs de salida dinámicas. Es aceptable para una demo con TLS y contraseña fuerte, no para producción real.
+- **Base de datos:** TiDB Starter no permite crear bases nuevas, por eso se usa la base `test` existente (`DB_NOMBRE=test`).
 
 ---
 
