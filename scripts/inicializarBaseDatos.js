@@ -10,14 +10,22 @@
  * Requiere las variables DB_* del archivo .env
  */
 
-require('dotenv').config();
+require('dotenv').config({
+  path: process.env.ENV_FILE || '.env'
+});
 
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
-const RUTA_SCHEMA = path.join(__dirname, '..', 'recursos', 'schema.sql');
+const ES_TIDB = process.env.DB_SSL === 'true' || process.env.DB_TIDB === 'true';
+const RUTA_SCHEMA = path.join(
+  __dirname,
+  '..',
+  'recursos',
+  ES_TIDB ? 'schema-tidb.sql' : 'schema.sql',
+);
 const NOMBRE_BD = process.env.DB_NOMBRE || 'citas_medicas';
 
 const USUARIOS_DEMO = [
@@ -92,12 +100,19 @@ async function inicializar() {
       throw new Error('DB_NOMBRE solo puede contener letras, numeros y guion bajo');
     }
 
-    console.log('Ejecutando recursos/schema.sql ...');
+    console.log(`Ejecutando ${ES_TIDB ? 'recursos/schema-tidb.sql' : 'recursos/schema.sql'} ...`);
     const schema = fs
       .readFileSync(RUTA_SCHEMA, 'utf8')
       .replace(/citas_medicas/g, () => NOMBRE_BD);
-    await conexion.query(schema);
-    await conexion.query(`USE \`${NOMBRE_BD}\``);
+
+    if (!ES_TIDB) {
+      // En MySQL local se crea la base de datos; en TiDB Starter ya existe.
+      await conexion.query(schema);
+    } else {
+      // TiDB Starter: usar la base existente, no crear ni hacer USE.
+      await conexion.query(`USE \`${NOMBRE_BD}\``);
+      await conexion.query(schema);
+    }
     console.log('Base de datos y tablas creadas.');
 
     const [especialidades] = await conexion.query(
